@@ -38,8 +38,8 @@ root and resolves `<home-manager/nixos>` from root's `NIX_PATH`. The
 home-manager release must match the nixos release.
 
 ```sh
-sudo nix-channel --add https://nixos.org/channels/nixos-26.05 nixos
-sudo nix-channel --add https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz home-manager
+sudo nix-channel --add https://nixos.org/channels/nixos-26.11 nixos
+sudo nix-channel --add https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz home-manager
 sudo nix-channel --update
 ```
 

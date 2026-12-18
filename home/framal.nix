@@ -56,7 +56,7 @@ in
     signal-desktop
     discord
     rofi
-    nitrogen
+    feh
     arandr
     kdePackages.okular
 
@@ -66,6 +66,8 @@ in
     networkmanagerapplet # nm-applet
     psmisc # killall, used to refresh i3status
     libnotify # notify-send, for talking to dunst
+
+    sunshine
   ];
 
   #### Services ###############################################################
@@ -109,8 +111,6 @@ in
     ".gitconfig".source = ../dotfiles/gitconfig;
     ".ssh/config".source = ../dotfiles/ssh/config;
 
-    # Referenced by ~/.config/nitrogen/bg-saved.cfg; see the README for the
-    # one-off nitrogen step on a new machine.
     ".wallpapers/colors.jpg".source = ../dotfiles/wallpapers/colors.jpg;
 
     ".tmux/themes/nord-tmux".source = nord-tmux;

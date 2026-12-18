@@ -27,6 +27,7 @@
     builtins.elem (lib.getName pkg) [
       "vscode"
       "discord"
+      "discord-unwrapped"
       "discord-ptb"
       "steam-unwrapped"
       "steam"

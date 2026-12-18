@@ -12,15 +12,30 @@
   ];
 
   networking.hostName = "framal-nixos";
+  networking.firewall.allowedTCPPorts = [ 8000 ];
+  networking.wg-quick.interfaces.wg0 = {
+    address = [ "10.0.0.3/24" ];
+    privateKeyFile = "/etc/wireguard/priv";
+    peers = [{
+        publicKey = "cl0M5nsksoGjd8kWAQ7gv+o9wz6C+fDo/dhm5NJ4uyA=";
+        endpoint = "framal.xyz:51820";
+        allowedIPs = [ "10.0.0.0/24" ];
+        persistentKeepalive = 25;
+    }];
+  };
 
   boot.loader = {
-    systemd-boot = {
-      enable = true;
-      # Keep the boot menu short; older entries are dropped as the system
-      # generations they belong to are garbage-collected.
-      configurationLimit = 10;
+    systemd-boot.enable = false;
+    efi = {
+      canTouchEfiVariables = true;
+      efiSysMountPoint = "/boot/efi";
     };
-    efi.canTouchEfiVariables = true;
+    grub = {
+      enable = true;
+      efiSupport = true;
+      device = "nodev";
+      useOSProber = true;
+    };
   };
 
   # Monitor layout for this desk: 4K primary on DP-3, 4K rotated on HDMI-1.

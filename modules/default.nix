@@ -19,20 +19,12 @@
   time.timeZone = "Europe/London";
 
   # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
-  networking.firewall.allowedTCPPorts = [ 8000 ];
-  networking.wg-quick.interfaces.wg0 = {
-    address = [ "10.0.0.7/24" ];
-    privateKeyFile = "/etc/wireguard/priv";
-    peers = [{
-        publicKey = "cl0M5nsksoGjd8kWAQ7gv+o9wz6C+fDo/dhm5NJ4uyA=";
-        endpoint = "framal.xyz:51820";
-        allowedIPs = [ "10.0.0.0/24" ];
-        persistentKeepalive = 25;
-    }];
+  networking.networkmanager = {
+    enable = true;
+    wifi.backend = "iwd";
   };
 
-  security.pki.caCertificateBlacklist = [ "emSign ECC Root CA - G3" ];
+  # security.pki.caCertificateBlacklist = [ "emSign ECC Root CA - G3" ];
 
   programs.ssh.startAgent = true;
 

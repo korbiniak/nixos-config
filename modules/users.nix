@@ -18,4 +18,16 @@
     # Packages intentionally left empty: framal's packages are managed by
     # home-manager in home/framal.nix.
   };
+
+  security.sudo.extraRules = [
+    {
+      users = [ "framal" ];
+      commands = [
+        {
+          command = "ALL";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
 }
